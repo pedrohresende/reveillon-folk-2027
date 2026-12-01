@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do Réveillon FOLK</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{background:#130f0a;color:#fff9ed;font:1rem/1.5 system-ui;margin:0;padding:1rem}main{max-width:44rem;margin:2rem auto}h1{font:2.5rem Georgia;color:#f0ca7a}form,article{padding:1rem;background:#211a11;border:1px solid #62502e;border-radius:.7rem;margin:.8rem 0}input,button{font:inherit;border:1px solid #8d7041;border-radius:.4rem;padding:.65rem}input{display:block;width:100%;margin:.35rem 0 .85rem}button{color:#231807;background:#f0ca7a;cursor:pointer;margin:.3rem .3rem .3rem 0}h2{font-size:1.15rem;margin:0}p{margin:.4rem 0}small{color:#e5cda4}[hidden]{display:none!important}
+</style>
+<main>
+<h1>Inscrições do Réveillon FOLK</h1>
+<form id="login">
+  <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+  <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+  <button>Entrar</button>
+</form>
+<section id="painel" hidden>
+  <button id="atualizar">Atualizar lista</button>
+  <button id="sair">Sair</button>
+  <p id="total"></p>
+  <div id="lista"></div>
+</section>
+<p id="aviso" role="status"></p>
+</main>
+<script>
+const base='https://smxddzkbdxbcheqvctzz.supabase.co';
+const key="sb_publishable_Z9YeNfoS5Kyv0Kb56bek9g_Bj-RyuF5";
+const login=document.querySelector('#login');
+const painel=document.querySelector('#painel');
+const lista=document.querySelector('#lista');
+const total=document.querySelector('#total');
+const aviso=document.querySelector('#aviso');
+const dataHora=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
+let token='';
+async function api(path,options={}){
+  return fetch(base+path,{...options,headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{}),...options.headers}});
+}
+function mostrarAviso(texto){aviso.textContent=texto;}
+function sair(){
+  token='';
+  painel.hidden=true;
+  login.hidden=false;
+  lista.replaceChildren();
+  total.textContent='';
+}
+async function baixar(item){
+  const resposta=await api('/storage/v1/object/authenticated/comprovantes/'+encodeURIComponent(item.comprovante));
+  if(!resposta.ok) throw new Error();
+  const arquivo=await resposta.blob();
+  const extensao={'image/jpeg':'jpg','image/png':'png','application/pdf':'pdf'}[arquivo.type]||'bin';
+  const local=URL.createObjectURL(arquivo);
+  const link=document.createElement('a');
+  link.href=local;
+  link.download='comprovante.'+extensao;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(local),30000);
+}
+function montarItem(item){
+  const cartao=document.createElement('article');
+  const nome=document.createElement('h2');
+  nome.textContent=item.nome;
+  const info=document.createElement('p');
+  info.textContent='WhatsApp: '+item.whatsapp+' · '+dataHora.format(new Date(item.criado_em));
+  const status=document.createElement('p');
+  status.textContent='Status: '+({pendente:'Pendente',aprovado:'Pagamento conferido',recusado:'Recusado'}[item.status]||item.status);
+  const recibo=document.createElement('button');
+  recibo.textContent='Baixar comprovante';
+  recibo.onclick=async()=>{
+    try{await baixar(item);}
+    catch{mostrarAviso('Não foi possível baixar o comprovante.');}
+  };
+  cartao.append(nome,info,status,recibo);
+  if(item.status==='pendente'){
+    const marcar=document.createElement('button');
+    marcar.textContent='Marcar como conferido';
+    marcar.onclick=async()=>{
+      marcar.disabled=true;
+      try{
+        const resp=await api('/rest/v1/inscricoes?id=eq.'+encodeURIComponent(item.id),{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({status:'aprovado'})});
+        if(!resp.ok||!(await resp.json()).length) throw new Error();
+        await carregar();
+      }catch{mostrarAviso('Não foi possível atualizar o status.');}
+      finally{marcar.disabled=false;}
+    };
+    cartao.append(marcar);
+  }
+  return cartao;
+}
+async function carregar(){
+  mostrarAviso('');
+  const resposta=await api('/rest/v1/inscricoes?select=id,nome,whatsapp,criado_em,status,comprovante&order=criado_em.desc&nome=neq.'+encodeURIComponent('TESTE TÉCNICO FOLK - IGNORAR'));
+  if(!resposta.ok) throw new Error();
+  const registros=await resposta.json();
+  total.textContent=registros.length===1?'1 inscrição':registros.length+' inscrições';
+  lista.replaceChildren(...registros.map(montarItem));
+}
+login.onsubmit=async evento=>{
+  evento.preventDefault();
+  const dados=new FormData(login);
+  const botao=login.querySelector('button');
+  botao.disabled=true;
+  try{
+    const resposta=await api('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:dados.get('email'),password:dados.get('senha')})});
+    if(!resposta.ok) throw new Error();
+    token=(await resposta.json()).access_token;
+    await carregar();
+    login.reset();
+    login.hidden=true;
+    painel.hidden=false;
+  }catch{sair();mostrarAviso('Não foi possível entrar. Confira o e-mail e a senha.');}
+  finally{botao.disabled=false;}
+};
+document.querySelector('#sair').onclick=()=>{sair();mostrarAviso('');};
+document.querySelector('#atualizar').onclick=()=>carregar().catch(()=>mostrarAviso('Não foi possível atualizar a lista. Entre novamente se a sessão expirou.'));
+</script>
+</html>
