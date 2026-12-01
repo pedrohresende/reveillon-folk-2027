@@ -1,4 +1,96 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Réveillon FOLK 2027</title><style>body{max-width:520px;margin:2rem auto;padding:1rem;background:#141210;color:white;font:1rem/1.55 system-ui}h1,a{color:#eac571}h1{font: bold 3rem Georgia}form{border:1px solid #8a744c;padding:1.25rem;border-radius:12px}label{display:block;margin-bottom:1rem}input,button{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.6rem;margin-top:.3rem}button{background:#eac571;color:#141210;border:0;font-weight:bold}</style><main><h1>Réveillon FOLK 2027</h1><p>1º de janeiro de 2027, às 00h30, após o Culto da Virada.<br>Ville de France · <a href="https://maps.app.goo.gl/SJ5TXEBp11YeqWox6?g_st=ic">Ver no mapa</a></p><p><strong>R$ 80 por pessoa</strong><br>Jantar, sobremesas e bebidas inclusos.</p><p>Chave Pix: <strong>pedroreshen.33@gmail.com</strong></p><form><label>Nome completo<input name="nome" autocomplete="name" minlength="2" maxlength="120" required></label><label>WhatsApp com DDD<input name="whatsapp" type="tel" autocomplete="tel" maxlength="25" required></label><label>Comprovante de pagamento<input name="comprovante" type="file" accept="image/jpeg,image/png,application/pdf" required><small>JPG, PNG ou PDF de até 5 MB.</small></label><button>Enviar inscrição</button><p role="status"></p></form></main><script>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d09">
+<title>Réveillon FOLK 2027</title>
+<style>
+:root{color-scheme:dark;--gold:#f0cb7b;--muted:#c9bcab;--border:#594725;--panel:#17130f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#100d09;color:#fff8ee;font:1rem/1.55 system-ui,sans-serif}
+h1,h2,.price{font-family:Georgia,serif;font-weight:400}
+a{color:var(--gold)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(3rem,8vw,6.5rem) 1rem clamp(3rem,7vw,5rem);background:radial-gradient(ellipse at 50% 4%,#65451e 0%,#302113 38%,#100d09 78%)}
+.hero::before,.hero::after{content:"✦";position:absolute;color:#f6cb78;opacity:.45;font-size:clamp(2rem,9vw,8rem);text-shadow:0 0 38px #e2a64a;pointer-events:none}
+.hero::before{left:10%;top:16%}
+.hero::after{right:9%;bottom:19%;font-size:clamp(1.5rem,5vw,5rem)}
+.hero>*{position:relative;z-index:1}
+.place,.eyebrow,dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;color:var(--gold)}
+h1{font-size:clamp(3.3rem,11vw,7rem);line-height:.97;margin:1.25rem 0}
+h1 span{display:block;color:var(--gold);letter-spacing:.16em;margin:.12em -.16em 0 0}
+.hero p:last-of-type{font:italic clamp(1.15rem,4vw,1.5rem) Georgia;color:#f5deb2;margin:1.5rem 0 1.9rem}
+.hero p:last-of-type::before{content:"";display:block;width:4rem;height:1px;margin:0 auto 1.25rem;background:var(--gold)}
+.action{display:inline-block;background:linear-gradient(110deg,#f8e0a6,#d8a34d);color:#1d1307;padding:.85rem 1.5rem;border:0;border-radius:.5rem;font:700 1rem system-ui;text-decoration:none;cursor:pointer}
+.action:disabled{opacity:.65}
+:focus-visible{outline:2px solid #ffe3a3;outline-offset:4px}
+main{max-width:65rem;margin:auto;padding:0 1rem 3rem}
+.details,.registration{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.panel{border:1px solid var(--border);border-radius:1rem;background:var(--panel);padding:clamp(1.1rem,3vw,2rem)}
+dl{margin:0 0 1rem}
+dl div+div{border-top:1px solid #41341e;margin-top:.65rem;padding-top:.65rem}
+dd{margin:.15rem 0 0;font-weight:600}
+.outline{display:inline-block;border:1px solid #967641;padding:.5rem .9rem;border-radius:.4rem;text-decoration:none}
+.ticket{text-align:center;align-content:center;background:linear-gradient(150deg,#251a0e,var(--panel) 60%)}
+.price{color:var(--gold);font-size:clamp(3rem,8vw,4.4rem);line-height:1;margin:.4rem 0 1.2rem}
+.includes{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.includes li{border:1px solid var(--border);border-radius:2rem;padding:.35rem .65rem}
+.registration{margin-top:1rem;scroll-margin-top:1rem;align-items:start}
+h2{font-size:clamp(1.55rem,5vw,2rem);margin:.2rem 0 .7rem}
+.help,small{color:var(--muted)}
+.pix{display:block;overflow-wrap:anywhere;margin:.8rem 0 1rem;color:var(--gold);font-weight:700}
+label{display:block;font-weight:650;margin-bottom:1rem}
+input{display:block;width:100%;padding:.75rem;margin:.35rem 0;font:inherit;color:inherit;background:#100d09;border:1px solid #786647;border-radius:.45rem}
+input::file-selector-button{background:#392b17;color:#ffe4ad;border:0;border-radius:.3rem;padding:.4rem;margin-right:.45rem;cursor:pointer}
+form .action{width:100%}
+[role=status]:empty{display:none}
+@media(max-width:650px){.details,.registration{grid-template-columns:1fr}.hero::before{left:6%;top:13%}.hero::after{right:5%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="place">Goiânia · 2027</p>
+  <h1>Réveillon <span>FOLK</span></h1>
+  <p>Após o Culto da Virada</p>
+  <a class="action" href="#inscricao">Quero me inscrever</a>
+</header>
+<main>
+  <section class="details" aria-label="Informações do evento">
+    <div class="panel">
+      <dl>
+        <div><dt>Data</dt><dd>1º de janeiro de 2027</dd></div>
+        <div><dt>Horário</dt><dd>00h30, após o Culto da Virada</dd></div>
+        <div><dt>Local</dt><dd>Ville de France, Goiânia</dd></div>
+      </dl>
+      <a class="outline" href="https://maps.app.goo.gl/SJ5TXEBp11YeqWox6?g_st=ic" target="_blank" rel="noopener">Abrir no mapa ↗</a>
+    </div>
+    <div class="panel ticket">
+      <div class="eyebrow">Valor por pessoa</div>
+      <p class="price">R$ 80</p>
+      <ul class="includes" aria-label="Inclusos no valor"><li>Jantar</li><li>Sobremesas</li><li>Bebidas</li></ul>
+    </div>
+  </section>
+  <section class="registration" id="inscricao" aria-label="Pagamento e inscrição">
+    <div class="panel">
+      <h2>1. Pague via Pix</h2>
+      <p class="help">Envie R$ 80,00 por pessoa para a chave abaixo e guarde o comprovante.</p>
+      <span class="pix" id="chave">pedroreshen.33@gmail.com</span>
+      <button type="button" class="outline" id="copiar">Copiar chave Pix</button>
+      <p role="status" id="pix-retorno"></p>
+    </div>
+    <form class="panel">
+      <h2>2. Envie sua inscrição</h2>
+      <label>Nome completo<input name="nome" autocomplete="name" minlength="2" maxlength="120" required></label>
+      <label>WhatsApp com DDD<input name="whatsapp" type="tel" autocomplete="tel" maxlength="25" required></label>
+      <label>Comprovante de pagamento<input name="comprovante" type="file" accept="image/jpeg,image/png,application/pdf" required><small>JPG, PNG ou PDF de até 5 MB.</small></label>
+      <button class="action">Enviar inscrição</button>
+      <p role="status"></p>
+    </form>
+  </section>
+</main>
+<script>
 const form=document.querySelector('form');
 const statusText=form.querySelector('[role=status]');
 const button=form.querySelector('button');
@@ -17,4 +109,17 @@ form.addEventListener('submit',async(event)=>{
  }catch{statusText.textContent='Não foi possível enviar. Tente novamente.';}
  finally{button.disabled=false;}
 });
-</script></html>
+</script>
+<script>
+document.querySelector('#copiar').addEventListener('click',async()=>{
+  const retorno=document.querySelector('#pix-retorno');
+  try{
+    await navigator.clipboard.writeText(document.querySelector('#chave').textContent);
+    retorno.textContent='Chave Pix copiada.';
+  }catch{
+    retorno.textContent='Selecione a chave acima para copiar.';
+  }
+});
+</script>
+</body>
+</html>
